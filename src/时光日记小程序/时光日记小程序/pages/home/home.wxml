@@ -1,0 +1,120 @@
+<view class="home">
+  <!-- 顶部问候 -->
+  <view class="hero">
+    <view class="greet-row">
+      <view class="grow">
+        <view class="greet">{{greeting}}，{{nickname}}</view>
+        <view class="date">{{dateText}}</view>
+      </view>
+      <view class="streak" wx:if="{{continuous > 0}}">
+        <text class="streak-num">{{continuous}}</text>
+        <text class="streak-label">连续</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 宠物卡片 -->
+  <view class="pet-card fade-up" wx:if="{{pet}}" bindtap="goPet">
+    <view class="pet-bubble">{{petMood}}</view>
+    <view class="pet-avatar floaty">{{petType === '狗' ? '🐶' : '🐱'}}</view>
+    <view class="pet-meta">
+      <view class="pet-name">{{pet.pet_name}}</view>
+      <view class="pet-lv">Lv.{{petLevel.level}}</view>
+    </view>
+
+    <view class="bars">
+      <view class="bar-row">
+        <text class="bar-label">成长</text>
+        <view class="bar"><view class="bar-in exp" style="width:{{petLevel.percent}}%"></view></view>
+        <text class="bar-val">{{petLevel.cur}}/{{petLevel.need}}</text>
+      </view>
+      <view class="bar-row">
+        <text class="bar-label">饱腹</text>
+        <view class="bar"><view class="bar-in food" style="width:{{pet.hunger}}%"></view></view>
+        <text class="bar-val">{{pet.hunger}}</text>
+      </view>
+      <view class="bar-row">
+        <text class="bar-label">亲密</text>
+        <view class="bar"><view class="bar-in love" style="width:{{pet.intimacy}}%"></view></view>
+        <text class="bar-val">{{pet.intimacy}}</text>
+      </view>
+    </view>
+
+    <view class="pet-actions">
+      <view class="pa-btn" catchtap="onFeed">🍚 喂食</view>
+      <view class="pa-btn ghost" catchtap="goPet">查看档案</view>
+    </view>
+  </view>
+
+  <!-- 今日记录 -->
+  <view class="today-card {{todayDone ? 'done' : ''}}" bindtap="onTodayTap">
+    <view class="today-left">
+      <view class="today-icon">{{todayDone ? '✅' : '📝'}}</view>
+      <view>
+        <view class="today-title">{{todayDone ? '今天已经记录过了' : '今天还没有写日记'}}</view>
+        <view class="today-sub">{{todayDone ? '再来一篇也可以，灵感不等人' : '写下此刻的心情，团子在等你'}}</view>
+      </view>
+    </view>
+    <view class="today-btn">{{todayDone ? '去看看' : '去写'}}</view>
+  </view>
+
+  <!-- 倒计时 -->
+  <block wx:if="{{countdowns.length}}">
+    <view class="section-title">重要日子<text class="section-more" wx:if="{{false}}"></text></view>
+    <scroll-view scroll-x class="cd-scroll" enable-flex show-scrollbar="{{false}}">
+      <view class="cd-card" wx:for="{{countdowns}}" wx:key="event_id" style="background:{{item.bg}}">
+        <view class="cd-name">{{item.title}}</view>
+        <view class="cd-days">{{item.daysText}}</view>
+        <view class="cd-date">{{item.dateText}}</view>
+      </view>
+      <view class="cd-card cd-add" bindtap="goCapsule">
+        <view class="cd-plus">＋</view>
+        <view class="cd-add-text">添加事件</view>
+      </view>
+    </scroll-view>
+  </block>
+
+  <!-- 快捷入口 -->
+  <view class="section-title">小工具</view>
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goDecide">
+      <view class="quick-icon" style="background:#FFF0E8">🎡</view>
+      <view class="quick-text">随机决策</view>
+      <view class="quick-sub">今天吃什么</view>
+    </view>
+    <view class="quick-item" bindtap="goCapsule">
+      <view class="quick-icon" style="background:#EDF4FF">✉️</view>
+      <view class="quick-text">时间胶囊</view>
+      <view class="quick-sub">写给未来</view>
+    </view>
+    <view class="quick-item" bindtap="goBadges">
+      <view class="quick-icon" style="background:#FBF0FF">🏅</view>
+      <view class="quick-text">我的徽章</view>
+      <view class="quick-sub">已解锁</view>
+    </view>
+  </view>
+
+  <!-- 最近日记 -->
+  <view class="section-title">
+    最近<text class="section-more" bindtap="goJournals">全部 ›</text>
+  </view>
+  <view class="recent-list" wx:if="{{recent.length}}">
+    <view class="recent-item" wx:for="{{recent}}" wx:key="diary_id" data-id="{{item.diary_id}}" bindtap="goDetail">
+      <view class="recent-head">
+        <text class="recent-date">{{item.dateText}}</text>
+        <text class="recent-mood">{{item.moodEmoji}}</text>
+        <text class="recent-weather">{{item.weatherEmoji}}</text>
+        <text class="tag" wx:if="{{item.is_favorite}}">收藏</text>
+      </view>
+      <view class="recent-title">{{item.title}}</view>
+      <view class="recent-excerpt clamp-2">{{item.excerpt}}</view>
+      <view class="recent-foot">{{item.wordCount}} 字</view>
+    </view>
+  </view>
+  <view class="empty" wx:elif="{{!loading}}">
+    <view class="empty-icon">🌱</view>
+    <view class="empty-text">还没有日记，从今天开始吧</view>
+  </view>
+
+  <view class="footer-tip">已记录 {{stats.diaryCount}} 篇 · {{stats.totalWords}} 字</view>
+</view>

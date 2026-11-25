@@ -1,0 +1,99 @@
+.account {
+  min-height: 100vh;
+  padding: 0 32rpx 60rpx;
+  background: linear-gradient(180deg, #FFF1E9 0%, #FAF6F2 360rpx);
+}
+
+/* 用户 */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 40rpx 8rpx 30rpx;
+}
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 64rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62rpx;
+  box-shadow: 0 8rpx 22rpx rgba(214, 160, 136, 0.16);
+}
+.nickname { font-size: 36rpx; font-weight: 700; display: flex; align-items: center; gap: 10rpx; }
+.edit { font-size: 24rpx; color: #C4BAB2; font-weight: 400; }
+.join { font-size: 23rpx; color: #A2968C; margin-top: 8rpx; }
+
+/* 统计 */
+.stat-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 28rpx 0;
+  box-shadow: 0 8rpx 24rpx rgba(190, 160, 145, 0.09);
+}
+.stat { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-num { font-size: 38rpx; font-weight: 700; color: #3A3632; line-height: 1.2; }
+.stat-label { font-size: 21rpx; color: #B4ACA4; margin-top: 6rpx; }
+.stat-line { width: 1rpx; height: 46rpx; background: #F3EDE8; }
+
+/* 宠物横条 */
+.pet-strip {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 22rpx;
+  background: linear-gradient(135deg, #FFF6EE, #FFFBF8);
+  border: 2rpx solid #FFE6D8;
+  border-radius: 26rpx;
+  padding: 20rpx 26rpx;
+}
+.ps-avatar { font-size: 62rpx; line-height: 1; }
+.ps-name { font-size: 28rpx; font-weight: 600; }
+.ps-lv {
+  font-size: 20rpx;
+  color: #fff;
+  background: #FFB39B;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  margin-left: 8rpx;
+}
+.ps-bar {
+  height: 12rpx;
+  background: #F6E9E1;
+  border-radius: 6rpx;
+  margin-top: 12rpx;
+  overflow: hidden;
+}
+.ps-in { height: 100%; background: linear-gradient(90deg, #FFC08A, #FF8A5B); border-radius: 6rpx; }
+.ps-arrow { color: #C4BAB2; font-size: 34rpx; }
+
+/* 菜单 */
+.menu {
+  background: #fff;
+  border-radius: 26rpx;
+  margin-top: 22rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 18rpx rgba(190, 160, 145, 0.07);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  border-bottom: 1rpx solid #F7F2EE;
+}
+.menu-item:last-child { border-bottom: none; }
+.mi-icon { font-size: 32rpx; width: 52rpx; }
+.mi-text { flex: 1; font-size: 28rpx; }
+.mi-val { font-size: 24rpx; color: #B4ACA4; margin-right: 8rpx; }
+.mi-arrow { color: #D2C9C1; font-size: 30rpx; }
+
+.storage-tip {
+  text-align: center;
+  font-size: 21rpx;
+  color: #C4BAB2;
+  margin-top: 40rpx;
+}

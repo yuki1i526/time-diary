@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/write/write",
+    "pages/journals/journals",
+    "pages/account/account",
+    "pages/detail/detail",
+    "pages/decide/decide",
+    "pages/capsule/capsule",
+    "pages/badges/badges",
+    "pages/pet/pet"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFF6F0",
+    "navigationBarTitleText": "时光日记",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF6F2"
+  },
+  "tabBar": {
+    "color": "#9A9A9A",
+    "selectedColor": "#FF7A59",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/write/write",
+        "text": "写日记",
+        "iconPath": "assets/tabbar/write.png",
+        "selectedIconPath": "assets/tabbar/write-active.png"
+      },
+      {
+        "pagePath": "pages/journals/journals",
+        "text": "日记本",
+        "iconPath": "assets/tabbar/journals.png",
+        "selectedIconPath": "assets/tabbar/journals-active.png"
+      },
+      {
+        "pagePath": "pages/account/account",
+        "text": "我的",
+        "iconPath": "assets/tabbar/account.png",
+        "selectedIconPath": "assets/tabbar/account-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

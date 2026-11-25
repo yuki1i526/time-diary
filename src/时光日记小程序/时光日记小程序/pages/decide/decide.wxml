@@ -1,0 +1,56 @@
+<view class="decide">
+  <input class="q-input" value="{{question}}" bindinput="onQuestion" maxlength="30" placeholder="你想决定什么？" />
+
+  <view class="presets">
+    <view class="chip" data-key="food" bindtap="usePreset">今天吃什么</view>
+    <view class="chip" data-key="play" bindtap="usePreset">周末去哪</view>
+    <view class="chip" data-key="work" bindtap="usePreset">先做什么</view>
+  </view>
+
+  <view class="wheel-wrap">
+    <view class="pointer">▼</view>
+    <view
+      class="wheel"
+      style="transform: rotate({{rotateDeg}}deg); transition: transform 3s cubic-bezier(0.15, 0.7, 0.2, 1);"
+    >
+      <canvas type="2d" id="wheel" class="wheel-canvas"></canvas>
+    </view>
+    <view class="center-btn {{rotating ? 'spin' : ''}}" bindtap="spin">
+      <text wx:if="{{!rotating}}">转</text>
+      <text wx:else>···</text>
+    </view>
+  </view>
+
+  <view class="result-card" wx:if="{{showResult}}">
+    <view class="r-label">这次听命运的</view>
+    <view class="r-value">{{result}}</view>
+    <view class="r-close" bindtap="closeResult">换一个</view>
+  </view>
+
+  <!-- 选项管理 -->
+  <view class="opt-block">
+    <view class="opt-title">候选选项<text class="opt-tip">点 × 删除</text></view>
+    <view class="opt-list">
+      <view class="opt-item" wx:for="{{options}}" wx:key="*this">
+        <text class="opt-text">{{item}}</text>
+        <text class="opt-del" data-idx="{{index}}" bindtap="removeOption">×</text>
+      </view>
+    </view>
+    <view class="add-row">
+      <input class="add-input" value="{{newOption}}" bindinput="onNewOption" placeholder="添加一个选项" confirm-type="done" bindconfirm="addOption" />
+      <view class="add-btn" bindtap="addOption">添加</view>
+    </view>
+  </view>
+
+  <!-- 历史 -->
+  <view class="history" wx:if="{{history.length}}">
+    <view class="opt-title">最近抽过</view>
+    <view class="h-item" wx:for="{{history}}" wx:key="id">
+      <text class="h-q">{{item.question}}</text>
+      <text class="h-r">{{item.result}}</text>
+      <text class="h-t">{{item.time}}</text>
+    </view>
+  </view>
+
+  <view class="safe"></view>
+</view>

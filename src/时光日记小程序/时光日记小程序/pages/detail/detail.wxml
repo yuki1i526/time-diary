@@ -1,0 +1,58 @@
+<view class="detail" wx:if="{{diary}}">
+  <view class="d-date">
+    <text>{{dateText}}</text>
+    <text class="d-weather" wx:if="{{weather.emoji}}">{{weather.emoji}} {{weather.label}}</text>
+    <text class="tag" wx:if="{{diary.is_draft}}">草稿</text>
+  </view>
+
+  <view class="d-title">{{diary.title || '无标题'}}</view>
+
+  <view class="d-meta">
+    <text class="mood-pill" wx:if="{{mood.emoji}}" style="background:{{mood.color}}22;color:{{mood.color}}">
+      {{mood.emoji}} {{mood.label}}
+    </text>
+    <text class="loc" wx:if="{{diary.location}}">📍 {{diary.location}}</text>
+    <text class="cat" wx:if="{{categoryName}}"># {{categoryName}}</text>
+  </view>
+
+  <view class="d-body">
+    <view class="p" wx:for="{{paragraphs}}" wx:key="index">{{item}}</view>
+  </view>
+
+  <view class="d-media" wx:if="{{media.length}}">
+    <image
+      class="d-img"
+      wx:for="{{media}}"
+      wx:key="media_id"
+      src="{{item.file_id}}"
+      mode="aspectFill"
+      data-idx="{{index}}"
+      bindtap="previewMedia"
+    />
+  </view>
+
+  <view class="d-foot">
+    <text>{{diary.word_count}} 字</text>
+    <text wx:if="{{diary.created_at}}">写于 {{diary.created_at}}</text>
+  </view>
+
+  <view class="d-actions">
+    <view class="act" bindtap="toggleFav">
+      <text class="act-icon {{diary.is_favorite ? 'on' : ''}}">{{diary.is_favorite ? '★' : '☆'}}</text>
+      <text class="act-text">{{diary.is_favorite ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="act" bindtap="edit">
+      <text class="act-icon">✎</text>
+      <text class="act-text">编辑</text>
+    </view>
+    <view class="act" bindtap="remove">
+      <text class="act-icon">🗑</text>
+      <text class="act-text">删除</text>
+    </view>
+  </view>
+</view>
+
+<view class="empty" wx:elif="{{!loading}}">
+  <view class="empty-icon">🍂</view>
+  <view class="empty-text">日记不见了</view>
+</view>

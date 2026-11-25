@@ -1,0 +1,77 @@
+.detail {
+  min-height: 100vh;
+  background: #fff;
+  padding: 36rpx 44rpx 80rpx;
+}
+
+.d-date {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 24rpx;
+  color: #A2968C;
+}
+.d-weather { font-size: 23rpx; }
+
+.d-title {
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 20rpx;
+  color: #2B2B2B;
+}
+
+.d-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+.mood-pill {
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+}
+.loc, .cat { font-size: 22rpx; color: #A2968C; }
+
+.d-body { margin-top: 40rpx; }
+.p {
+  font-size: 31rpx;
+  line-height: 2;
+  color: #3A3632;
+  margin-bottom: 26rpx;
+  text-align: justify;
+}
+
+.d-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+.d-img {
+  width: 204rpx;
+  height: 204rpx;
+  border-radius: 16rpx;
+}
+
+.d-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21rpx;
+  color: #C4BAB2;
+  margin-top: 44rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #F5F0EB;
+}
+
+.d-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 60rpx;
+}
+.act { display: flex; flex-direction: column; align-items: center; gap: 8rpx; }
+.act-icon { font-size: 40rpx; color: #B4ACA4; }
+.act-icon.on { color: #F2A03C; }
+.act-text { font-size: 21rpx; color: #B4ACA4; }

@@ -1,0 +1,71 @@
+.badges {
+  min-height: 100vh;
+  padding: 0 28rpx 60rpx;
+  background: linear-gradient(180deg, #FBF3FF, #FAF6F2 320rpx);
+}
+
+.hero {
+  text-align: center;
+  padding: 46rpx 0 30rpx;
+}
+.hero-num { font-size: 72rpx; font-weight: 700; color: #8B5FBF; line-height: 1.1; }
+.hero-total { font-size: 32rpx; color: #B9A3CE; font-weight: 400; }
+.hero-label { font-size: 23rpx; color: #A2968C; margin-top: 6rpx; }
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+}
+.badge {
+  width: calc((100% - 36rpx) / 3);
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx 14rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.5;
+  filter: grayscale(1);
+  box-shadow: 0 6rpx 16rpx rgba(190, 160, 145, 0.07);
+}
+.badge.on {
+  opacity: 1;
+  filter: none;
+  background: linear-gradient(180deg, #FFFDF6, #fff);
+  border: 2rpx solid #F5E6C8;
+}
+.b-icon { font-size: 54rpx; line-height: 1.2; }
+.b-name { font-size: 23rpx; font-weight: 600; margin-top: 10rpx; text-align: center; }
+.b-level {
+  font-size: 18rpx;
+  color: #C9932F;
+  background: #FFF4DC;
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+  margin-top: 6rpx;
+}
+.b-cond {
+  font-size: 18rpx;
+  color: #B4ACA4;
+  margin-top: 8rpx;
+  text-align: center;
+  line-height: 1.4;
+}
+.b-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #F4EDE8;
+  border-radius: 4rpx;
+  margin-top: 12rpx;
+  overflow: hidden;
+}
+.b-in { height: 100%; background: linear-gradient(90deg, #F7C873, #EFA83C); border-radius: 4rpx; }
+.b-progress { font-size: 17rpx; color: #C4BAB2; margin-top: 6rpx; }
+
+.foot {
+  text-align: center;
+  font-size: 21rpx;
+  color: #C4BAB2;
+  margin-top: 40rpx;
+}

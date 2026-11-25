@@ -1,0 +1,102 @@
+<view class="write-page">
+  <!-- 提示条 -->
+  <view class="tip" wx:if="{{draftTip}}">{{draftTip}}</view>
+
+  <!-- 元信息条 -->
+  <view class="meta-bar">
+    <picker mode="date" value="{{diaryDate}}" bindchange="onDateChange">
+      <view class="meta-item">
+        <text class="meta-icon">📅</text>
+        <text>{{diaryDate}}</text>
+      </view>
+    </picker>
+    <view class="meta-item" bindtap="onLocation">
+      <text class="meta-icon">📍</text>
+      <text class="ellipsis" wx:if="{{location}}" style="max-width:200rpx">{{location}}</text>
+      <text wx:else>地点</text>
+    </view>
+    <view class="meta-item" bindtap="chooseMedia">
+      <text class="meta-icon">🖼</text>
+      <text>{{media.length ? media.length + ' 张' : '图片'}}</text>
+    </view>
+  </view>
+
+  <!-- 天气 / 心情 -->
+  <view class="pick-row">
+    <view
+      class="pick {{weather === item.key ? 'on' : ''}}"
+      wx:for="{{weathers}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="pickWeather"
+    >{{item.emoji}} {{item.label}}</view>
+  </view>
+
+  <view class="pick-row">
+    <view
+      class="pick mood {{mood === item.key ? 'on' : ''}}"
+      wx:for="{{moods}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="pickMood"
+    >{{item.emoji}} {{item.label}}</view>
+  </view>
+
+  <!-- 标题 -->
+  <input
+    class="title-input"
+    value="{{title}}"
+    placeholder="给今天起个标题"
+    placeholder-class="ph"
+    maxlength="50"
+    bindinput="onTitle"
+  />
+
+  <!-- 正文 -->
+  <view class="editor">
+    <textarea
+      class="content-input"
+      value="{{content}}"
+      placeholder="今天发生了什么？&#10;慢慢写，没人催你。"
+      placeholder-class="ph"
+      maxlength="5000"
+      auto-height
+      show-confirm-bar="{{false}}"
+      adjust-position="{{true}}"
+      bindinput="onContent"
+    />
+  </view>
+
+  <!-- 图片 -->
+  <view class="media-grid" wx:if="{{media.length}}">
+    <view class="media-item" wx:for="{{media}}" wx:key="path">
+      <image class="media-img" src="{{item.path}}" mode="aspectFill" data-idx="{{index}}" bindtap="previewMedia" />
+      <view class="media-del" data-idx="{{index}}" catchtap="removeMedia">×</view>
+    </view>
+    <view class="media-add" bindtap="chooseMedia" wx:if="{{media.length < 9}}">＋</view>
+  </view>
+
+  <!-- 分类 -->
+  <view class="cat-row">
+    <view
+      class="chip {{categoryId === item.category_id ? 'chip-active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="category_id"
+      data-id="{{item.category_id}}"
+      bindtap="pickCategory"
+    >{{item.icon}} {{item.name}}</view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="action-bar">
+    <view class="count">{{wordCount}} 字</view>
+    <view class="acts">
+      <button class="btn btn-plain btn-sm" bindtap="onSaveDraft" disabled="{{saving}}">存草稿</button>
+      <button class="btn btn-primary btn-sm publish" bindtap="onPublish" disabled="{{saving}}">
+        {{editing ? '保存修改' : '发布'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

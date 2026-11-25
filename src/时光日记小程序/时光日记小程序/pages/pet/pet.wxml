@@ -1,0 +1,65 @@
+<view class="pet" wx:if="{{pet}}">
+  <view class="stage">
+    <view class="stage-bg"></view>
+    <view class="big-pet floaty">{{petEmoji}}</view>
+    <view class="pet-status">{{petStatus}}</view>
+
+    <view class="name-row" bindtap="rename">
+      <text class="big-name">{{pet.pet_name}}</text>
+      <text class="rename">✎</text>
+    </view>
+    <view class="lv-row">
+      <text class="lv">Lv.{{level.level}}</text>
+      <text class="type-btn" catchtap="changeType">换形象</text>
+    </view>
+
+    <view class="exp-bar">
+      <view class="exp-in" style="width:{{level.percent}}%"></view>
+    </view>
+    <view class="exp-text">{{level.cur}} / {{level.need}} 经验</view>
+  </view>
+
+  <view class="status-row">
+    <view class="st">
+      <view class="st-num">{{pet.hunger}}</view>
+      <view class="st-label">饱腹</view>
+    </view>
+    <view class="st-line"></view>
+    <view class="st">
+      <view class="st-num">{{pet.intimacy}}</view>
+      <view class="st-label">亲密</view>
+    </view>
+    <view class="st-line"></view>
+    <view class="st">
+      <view class="st-num">{{feeds.length}}</view>
+      <view class="st-label">近期喂养</view>
+    </view>
+  </view>
+
+  <!-- 食物 -->
+  <view class="section-title">投喂</view>
+  <view class="food-grid">
+    <view class="food" wx:for="{{foods}}" wx:key="food_id" data-idx="{{index}}" bindtap="onFeed">
+      <view class="food-icon">{{item.icon_url}}</view>
+      <view class="food-name">{{item.name}}</view>
+      <view class="food-exp">+{{item.exp_value}} 经验</view>
+      <view class="food-price">{{item.price > 0 ? item.price + ' 币' : '免费'}}</view>
+    </view>
+  </view>
+
+  <!-- 记录 -->
+  <view class="section-title">成长记录</view>
+  <view class="feed-list" wx:if="{{feeds.length}}">
+    <view class="feed-item" wx:for="{{feeds}}" wx:key="feed_id">
+      <text class="f-text">{{item.text}}</text>
+      <text class="f-exp">+{{item.exp}}</text>
+      <text class="f-time">{{item.time}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <view class="empty-icon">🍚</view>
+    <view class="empty-text">还没有喂养记录</view>
+  </view>
+
+  <view class="safe"></view>
+</view>

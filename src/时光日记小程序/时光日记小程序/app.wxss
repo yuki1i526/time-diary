@@ -1,0 +1,163 @@
+/* ============ 全局设计令牌 ============ */
+page {
+  --primary: #FF7A59;
+  --primary-soft: #FFE9E1;
+  --primary-deep: #E85F3D;
+  --bg: #FAF6F2;
+  --card: #FFFFFF;
+  --text: #2B2B2B;
+  --text-sub: #8A8178;
+  --text-light: #B4ACA4;
+  --line: #F1E9E3;
+  --success: #4FAE7A;
+  --warn: #F0A03C;
+
+  background: #FAF6F2;
+  color: #2B2B2B;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+view, text, input, textarea, button { box-sizing: border-box; }
+
+/* ============ 布局 ============ */
+.page-pad { padding: 24rpx 32rpx 60rpx; }
+.row { display: flex; flex-direction: row; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; min-width: 0; }
+.gap-8 { gap: 8rpx; }
+.gap-16 { gap: 16rpx; }
+.mt-8 { margin-top: 8rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mt-32 { margin-top: 32rpx; }
+
+/* ============ 卡片 ============ */
+.card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 6rpx 24rpx rgba(180, 140, 120, 0.08);
+}
+.card-tight { padding: 24rpx 28rpx; }
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2B2B2B;
+  margin: 36rpx 4rpx 20rpx;
+  display: flex;
+  align-items: center;
+}
+.section-title::before {
+  content: '';
+  width: 6rpx;
+  height: 28rpx;
+  border-radius: 3rpx;
+  background: #FF7A59;
+  margin-right: 14rpx;
+}
+.section-more { font-size: 24rpx; color: #B4ACA4; font-weight: 400; }
+
+/* ============ 文本 ============ */
+.t-sub { color: #8A8178; font-size: 26rpx; }
+.t-light { color: #B4ACA4; font-size: 24rpx; }
+.t-bold { font-weight: 600; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* ============ 按钮 ============ */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 46rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  line-height: 1;
+}
+.btn::after { border: none; }
+.btn-primary {
+  background: linear-gradient(135deg, #FF9B7E, #FF7A59);
+  color: #fff;
+  box-shadow: 0 8rpx 20rpx rgba(255, 122, 89, 0.28);
+}
+.btn-ghost {
+  background: #FFF1EB;
+  color: #FF7A59;
+}
+.btn-plain {
+  background: #F7F2EE;
+  color: #6F665E;
+}
+.btn-sm {
+  height: 64rpx;
+  padding: 0 32rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+}
+.btn-disabled { opacity: 0.45; }
+
+/* ============ 标签 / 胶囊 ============ */
+.chip {
+  padding: 12rpx 26rpx;
+  border-radius: 30rpx;
+  background: #F7F2EE;
+  color: #6F665E;
+  font-size: 25rpx;
+  white-space: nowrap;
+}
+.chip-active {
+  background: #FF7A59;
+  color: #fff;
+  font-weight: 500;
+}
+.tag {
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 21rpx;
+  background: #FFF1EB;
+  color: #E85F3D;
+}
+
+/* ============ 空态 ============ */
+.empty {
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+.empty-icon { font-size: 88rpx; opacity: 0.5; }
+.empty-text { color: #B4ACA4; font-size: 26rpx; }
+
+/* ============ 分割线 ============ */
+.hairline { height: 1rpx; background: #F1E9E3; }
+
+/* ============ 动效 ============ */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
+}
+.floaty { animation: floatY 2.8s ease-in-out infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.35s ease-out both; }

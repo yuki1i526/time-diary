@@ -1,0 +1,71 @@
+<view class="capsule">
+  <view class="tabs">
+    <view class="tab {{tab === 0 ? 'on' : ''}}" data-tab="0" bindtap="filter">未开启</view>
+    <view class="tab {{tab === 1 ? 'on' : ''}}" data-tab="1" bindtap="filter">已到期</view>
+  </view>
+
+  <view class="list" wx:if="{{visible.length}}">
+    <view class="cap-card" wx:for="{{visible}}" wx:key="capsule_id" data-idx="{{index}}" bindtap="tapCapsule">
+      <view class="cap-top">
+        <view class="cap-seal">{{item.due ? '🔓' : '🔒'}}</view>
+        <view class="grow">
+          <view class="cap-title">{{item.title}}</view>
+          <view class="cap-sub">封存于 {{item.createText}}</view>
+        </view>
+        <view class="cap-del" data-id="{{item.capsule_id}}" catchtap="removeCapsule">×</view>
+      </view>
+      <view class="cap-preview clamp-2">{{item.due ? item.preview : '内容已封存，到期后才能查看'}}</view>
+      <view class="cap-foot">
+        <text class="cap-time">开启时间 {{item.openText}}</text>
+        <text class="cap-badge {{item.due ? 'due' : ''}}">{{item.due ? '可以打开了' : '还有 ' + item.days + ' 天'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{!loading}}">
+    <view class="empty-icon">{{tab === 0 ? '✉️' : '🔓'}}</view>
+    <view class="empty-text">{{tab === 0 ? '还没有封存的信' : '暂时没有到期的胶囊'}}</view>
+  </view>
+
+  <view class="fab" bindtap="openEditor">＋ 写信给未来</view>
+
+  <!-- 写信弹层 -->
+  <view class="mask" wx:if="{{showEditor}}" bindtap="closeEditor"></view>
+  <view class="sheet {{showEditor ? 'show' : ''}}" wx:if="{{showEditor}}">
+    <view class="sheet-head">
+      <text class="sheet-cancel" bindtap="closeEditor">取消</text>
+      <text class="sheet-title">写给未来</text>
+      <text class="sheet-save" bindtap="save">封存</text>
+    </view>
+    <input class="sheet-input" value="{{form.title}}" bindinput="onTitle" placeholder="标题（可选）" maxlength="30" />
+    <textarea
+      class="sheet-textarea"
+      value="{{form.content}}"
+      bindinput="onContent"
+      placeholder="写下想对未来说的话……"
+      maxlength="2000"
+      auto-height
+    />
+    <view class="sheet-row">
+      <text class="sr-label">开启时间</text>
+      <picker mode="date" value="{{form.openDate}}" start="2026-01-01" bindchange="onDate">
+        <view class="sr-val">{{form.openDate}} ›</view>
+      </picker>
+    </view>
+    <view class="sheet-tip">封存后不可修改，到期才会重新出现</view>
+    <view class="safe"></view>
+  </view>
+
+  <!-- 查看弹层 -->
+  <view class="mask" wx:if="{{viewing}}" bindtap="closeView"></view>
+  <view class="letter" wx:if="{{viewing}}">
+    <view class="letter-head">
+      <text class="lh-date">{{viewing.openText}}</text>
+      <text class="lh-title">{{viewing.title}}</text>
+    </view>
+    <view class="letter-body">
+      <view class="lp" wx:for="{{viewing.paragraphs}}" wx:key="index">{{item}}</view>
+    </view>
+    <view class="letter-close" bindtap="closeView">收好这封信</view>
+  </view>
+</view>

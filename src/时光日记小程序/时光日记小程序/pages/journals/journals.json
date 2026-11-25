@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "日记本",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FAF6F2"
+}

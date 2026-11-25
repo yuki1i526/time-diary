@@ -1,0 +1,75 @@
+<view class="journals">
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索标题或内容"
+        placeholder-class="ph"
+        confirm-type="search"
+        bindinput="onSearch"
+      />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</text>
+    </view>
+    <view class="fav-toggle {{onlyFav ? 'on' : ''}}" bindtap="toggleFav">{{onlyFav ? '★' : '☆'}}</view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view scroll-x class="cat-scroll" enable-flex show-scrollbar="{{false}}">
+    <view class="chip {{!categoryId ? 'chip-active' : ''}}" data-id="" bindtap="pickCategory">全部 {{total}}</view>
+    <view
+      class="chip {{categoryId === item.category_id ? 'chip-active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="category_id"
+      data-id="{{item.category_id}}"
+      bindtap="pickCategory"
+    >{{item.icon}} {{item.name}} {{item.count}}</view>
+  </scroll-view>
+
+  <!-- 时间轴 -->
+  <view class="timeline" wx:if="{{groups.length}}">
+    <view class="group" wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+      <view class="group-label">
+        <text class="gl-dot"></text>
+        <text class="gl-text">{{group.label}}</text>
+        <text class="gl-date">{{group.key}}</text>
+      </view>
+
+      <view
+        class="entry"
+        wx:for="{{group.items}}"
+        wx:key="diary_id"
+        data-id="{{item.diary_id}}"
+        data-fav="{{item.is_favorite}}"
+        bindtap="goDetail"
+        bindlongpress="onLongPress"
+      >
+        <view class="entry-side" style="background:{{item.moodColor}}"></view>
+        <view class="entry-main">
+          <view class="entry-head">
+            <text class="entry-mood">{{item.moodEmoji}}</text>
+            <text class="entry-weather">{{item.weatherEmoji}}</text>
+            <text class="entry-title ellipsis">{{item.title}}</text>
+            <text class="entry-star" wx:if="{{item.is_favorite}}">★</text>
+          </view>
+          <view class="entry-excerpt clamp-2">{{item.excerpt}}</view>
+          <view class="entry-foot">
+            <text class="tag draft" wx:if="{{item.is_draft}}">草稿</text>
+            <text>{{item.wordCount}} 字</text>
+            <text wx:if="{{item.timeText}}"> · {{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{!loading}}">
+    <view class="empty-icon">📖</view>
+    <view class="empty-text">{{keyword ? '没有找到相关日记' : '这里还空空的'}}</view>
+    <view class="btn btn-ghost btn-sm mt-16" bindtap="goWrite" wx:if="{{!keyword}}">写第一篇</view>
+  </view>
+
+  <view class="hint" wx:if="{{groups.length}}">长按日记可收藏或删除</view>
+</view>

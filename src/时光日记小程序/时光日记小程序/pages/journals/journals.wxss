@@ -1,0 +1,107 @@
+.journals {
+  min-height: 100vh;
+  padding: 20rpx 32rpx 60rpx;
+}
+
+/* 搜索 */
+.search-bar { display: flex; align-items: center; gap: 16rpx; }
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  background: #fff;
+  border-radius: 38rpx;
+  padding: 0 26rpx;
+  box-shadow: 0 4rpx 14rpx rgba(190, 160, 145, 0.08);
+}
+.search-icon { font-size: 26rpx; opacity: 0.5; margin-right: 12rpx; }
+.search-input { flex: 1; font-size: 27rpx; }
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  text-align: center;
+  line-height: 36rpx;
+  color: #B4ACA4;
+  font-size: 32rpx;
+}
+.fav-toggle {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 38rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  color: #C4BAB2;
+  box-shadow: 0 4rpx 14rpx rgba(190, 160, 145, 0.08);
+}
+.fav-toggle.on { color: #F2A03C; }
+
+/* 分类 */
+.cat-scroll { white-space: nowrap; margin: 22rpx 0 8rpx; }
+.cat-scroll .chip {
+  display: inline-flex;
+  margin-right: 12rpx;
+  vertical-align: middle;
+}
+
+/* 时间轴 */
+.timeline { margin-top: 20rpx; }
+.group { margin-bottom: 12rpx; }
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 18rpx 4rpx 14rpx;
+}
+.gl-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 7rpx;
+  background: #FFB39B;
+}
+.gl-text { font-size: 27rpx; font-weight: 600; color: #4A443E; }
+.gl-date { font-size: 21rpx; color: #C4BAB2; }
+
+.entry {
+  display: flex;
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 18rpx rgba(190, 160, 145, 0.07);
+}
+.entry-side { width: 8rpx; }
+.entry-main { flex: 1; padding: 24rpx 26rpx; min-width: 0; }
+.entry-head { display: flex; align-items: center; gap: 8rpx; }
+.entry-mood, .entry-weather { font-size: 24rpx; }
+.entry-title { font-size: 30rpx; font-weight: 600; flex: 1; }
+.entry-star { color: #F2A03C; font-size: 24rpx; }
+.entry-excerpt {
+  font-size: 25rpx;
+  color: #8A8178;
+  line-height: 1.65;
+  margin-top: 8rpx;
+}
+.entry-foot {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 21rpx;
+  color: #C4BAB2;
+  margin-top: 12rpx;
+}
+.tag.draft {
+  background: #F0F0F0;
+  color: #9A9A9A;
+}
+
+.hint {
+  text-align: center;
+  font-size: 21rpx;
+  color: #CFC7BF;
+  margin-top: 30rpx;
+}
+.empty .btn { margin-top: 10rpx; }
